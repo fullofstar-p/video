@@ -10,25 +10,48 @@
   #app{display:flex;flex-direction:column;height:100%}
   #stage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;min-height:0;background:radial-gradient(ellipse at center,#1c110a 0%,#070403 70%)}
   #cv{display:block;background:#000;box-shadow:0 12px 60px rgba(0,0,0,.75);border-radius:4px;cursor:pointer}
-  #hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:18px 34px;border-radius:40px;background:rgba(20,8,2,.55);border:1px solid rgba(255,210,140,.45);color:#ffe2a8;font-size:20px;letter-spacing:4px;pointer-events:none;backdrop-filter:blur(4px);transition:opacity .3s}
-  #bar{display:flex;align-items:center;gap:10px;padding:10px 250px 12px 16px;background:linear-gradient(#140b06,#0b0604);border-top:1px solid rgba(255,200,130,.15);flex-wrap:wrap}
-  button,.btn,select{background:#2a170c;color:#ffe2b0;border:1px solid rgba(255,200,130,.35);border-radius:6px;padding:6px 12px;font-size:14px;cursor:pointer;font-family:inherit;line-height:1.2}
+  #hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:18px 34px;border-radius:40px;background:rgba(20,8,2,.55);border:1px solid rgba(255,210,140,.45);color:#ffe2a8;font-size:20px;letter-spacing:4px;pointer-events:none;backdrop-filter:blur(4px);transition:opacity .25s}
+  #bar{display:flex;align-items:center;gap:7px;padding:8px 242px 10px 12px;background:linear-gradient(#140b06,#0b0604);border-top:1px solid rgba(255,200,130,.15);flex-wrap:wrap}
+  button,.btn,select{background:#2a170c;color:#ffe2b0;border:1px solid rgba(255,200,130,.35);border-radius:6px;padding:5px 9px;font-size:13px;cursor:pointer;font-family:inherit;line-height:1.2;white-space:nowrap}
   button:hover,.btn:hover{background:#3d2112}
-  #btnPlay{min-width:64px;font-weight:600}
-  .mono{font-family:Consolas,"SF Mono",monospace;font-size:13px;color:#e8cf9f}
-  #seekWrap{position:relative;flex:1;min-width:240px;height:28px;display:flex;align-items:center}
+  #btnPlay{min-width:60px;font-weight:600}
+  #btnExport{background:linear-gradient(135deg,#6e3210,#9a4b14);border-color:rgba(255,210,120,.65);color:#fff2cc;font-weight:600}
+  #btnExport:hover{background:linear-gradient(135deg,#873d14,#b65b19)}
+  #btnExport:disabled{opacity:.5;cursor:not-allowed}
+  .mono{font-family:Consolas,"SF Mono",monospace;font-size:12.5px;color:#e8cf9f}
+  #seekWrap{position:relative;flex:1;min-width:150px;height:28px;display:flex;align-items:center}
   #seek{width:100%;accent-color:#e0a040;cursor:pointer;position:relative;z-index:2}
   #ticks{position:absolute;left:8px;right:8px;top:0;bottom:0;pointer-events:none;z-index:3}
   .tick{position:absolute;top:2px;width:2px;height:7px;background:rgba(255,200,120,.65);transform:translateX(-1px);pointer-events:auto;cursor:pointer}
   .tick:hover{background:#fff;height:10px}
-  .mini{display:flex;align-items:center;gap:4px;font-size:13px;color:#d8c09a}
-  .mini input[type=number]{width:68px;background:#1b0f08;color:#ffe2b0;border:1px solid rgba(255,200,130,.3);border-radius:4px;padding:3px 4px}
-  .mini input[type=range]{width:70px;accent-color:#e0a040}
-  #audioName{max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:#b89a70}
+  .mini{display:flex;align-items:center;gap:3px;font-size:12.5px;color:#d8c09a;white-space:nowrap}
+  .mini input[type=number]{width:54px;background:#1b0f08;color:#ffe2b0;border:1px solid rgba(255,200,130,.3);border-radius:4px;padding:2px 4px;font-size:12.5px}
+  .mini input[type=range]{width:54px;accent-color:#e0a040}
+  #audioName{max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:#b89a70}
   #badge{position:fixed;right:12px;bottom:10px;z-index:9;min-width:220px;padding:7px 12px;border-radius:8px;background:rgba(18,8,3,.88);border:1px solid rgba(255,200,120,.45);box-shadow:0 4px 18px rgba(0,0,0,.5);cursor:copy}
   #badge .big{font-family:Consolas,"SF Mono",monospace;font-size:22px;color:#ffd47a;font-weight:700;letter-spacing:1px}
   #badge .sub{font-size:12px;color:#d6bd94;margin-top:2px;white-space:nowrap}
-  #toast{position:fixed;right:16px;bottom:84px;background:#3d2112;color:#ffe2b0;padding:6px 12px;border-radius:6px;font-size:13px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:10}
+  #toast{position:fixed;right:16px;bottom:84px;background:#3d2112;color:#ffe2b0;padding:6px 12px;border-radius:6px;font-size:13px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:30}
+  #expModal{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:rgba(6,3,1,.72);backdrop-filter:blur(5px)}
+  #expModal.open{display:flex}
+  .expCard{width:460px;max-width:92vw;background:linear-gradient(160deg,#1f1108,#120904);border:1px solid rgba(255,204,128,.4);border-radius:12px;padding:20px 22px;box-shadow:0 18px 60px rgba(0,0,0,.75);color:#f3e4c8}
+  .expCard h3{font-size:18px;color:#ffd884;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+  .expRow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0;font-size:14px}
+  .expRow select{min-width:230px;padding:5px 8px}
+  .expNote{margin:12px 0;padding:9px 11px;border-radius:8px;background:rgba(255,200,120,.08);border:1px solid rgba(255,200,120,.2);font-size:12.5px;line-height:1.55;color:#e2caa0}
+  .expChk{display:flex;align-items:center;gap:8px;font-size:13.5px;margin:8px 0;cursor:pointer}
+  .expChk input{accent-color:#e0a040;width:15px;height:15px}
+  .expAct{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
+  #expStart{background:linear-gradient(135deg,#8d3c10,#c96918);border-color:rgba(255,220,140,.75);color:#fff7e0;font-weight:600;padding:7px 18px}
+  #expStart:hover{background:linear-gradient(135deg,#a54713,#dd7720)}
+  #expHUD{position:absolute;top:16px;left:50%;transform:translateX(-50%);z-index:15;display:none;min-width:420px;max-width:90%;padding:12px 18px;border-radius:10px;background:rgba(18,8,3,.88);border:1px solid rgba(255,204,128,.55);box-shadow:0 8px 30px rgba(0,0,0,.65);backdrop-filter:blur(6px)}
+  #expHUD.on{display:block}
+  #expHUD .top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:8px;font-size:13.5px;color:#ffe2a8}
+  #expHUD .track{height:8px;border-radius:4px;background:rgba(255,210,140,.16);overflow:hidden}
+  #expHUD .fill{height:100%;width:0%;background:linear-gradient(90deg,#d86a1c,#ffd36a);transition:width .12s linear}
+  #expHUD .tip{margin-top:6px;font-size:12px;color:#cbb086;display:flex;justify-content:space-between;gap:10px}
+  #expCancel{padding:3px 10px;font-size:12px;background:#4a1612;border-color:rgba(255,130,110,.45);color:#ffd4cc}
+  #expCancel:hover{background:#66201a}
 </style>
 </head>
 <body>
@@ -36,6 +59,14 @@
   <div id="stage">
     <canvas id="cv"></canvas>
     <div id="hint">▶ 点击播放 · 可导入音频同步</div>
+    <div id="expHUD">
+      <div class="top">
+        <span id="expTitle">正在导出视频…</span>
+        <button id="expCancel">取消导出</button>
+      </div>
+      <div class="track"><div class="fill" id="expFill"></div></div>
+      <div class="tip"><span id="expStat">0.00s / 59.00s</span><span>请保持标签页在前台（此浮层不会被录进视频）</span></div>
+    </div>
   </div>
   <div id="bar">
     <button id="btnPlay" title="播放/暂停 (空格)">▶ 播放</button>
@@ -43,13 +74,47 @@
     <span class="mono" id="tcur">00:00.00</span>
     <div id="seekWrap"><div id="ticks"></div><input id="seek" type="range" min="0" max="59" step="0.01" value="0"></div>
     <span class="mono" id="tdur">00:59.00</span>
-    <label class="btn" title="导入《把回忆拼好给你》音频">♪ 导入音频<input type="file" id="fileAudio" accept="audio/*" hidden></label>
+    <label class="btn" title="导入《把回忆拼好给你》音频或视频（自动提取音轨）">♪ 导入音频<input type="file" id="fileAudio" accept="audio/*,video/*" hidden></label>
     <span id="audioName">未导入音频</span>
     <label class="mini" title="音频中对应 MV 0:00 的时间点（秒），用于对齐高潮段">偏移<input id="offset" type="number" step="0.01" min="0" value="0">s</label>
+    <label class="mini" title="字幕整体微调偏移（毫秒，正数=字幕延后，负数=字幕提前）">词偏<input id="lyricOffset" type="number" step="50" value="0">ms</label>
     <label class="mini">音量<input id="vol" type="range" min="0" max="1" step="0.01" value="0.9"></label>
     <select id="quality" title="渲染分辨率"><option value="1">1080p</option><option value="0.75">810p</option><option value="0.5">540p</option></select>
     <button id="btnLyric" title="歌词显示开关 (L)">词 ✓</button>
+    <button id="btnExport" title="将 MV（含已导入配乐与字幕）导出为视频文件">⬇ 导出视频</button>
     <button id="btnFull" title="全屏 (F)">⛶</button>
+  </div>
+</div>
+<div id="expModal">
+  <div class="expCard">
+    <h3>导出 MV 视频 <button id="expClose" style="padding:2px 8px;font-size:13px">✕</button></h3>
+    <div class="expRow">
+      <label for="expRes">输出分辨率</label>
+      <select id="expRes">
+        <option value="1">1080p（1920 × 1080 · 30fps）</option>
+        <option value="0.75">810p（1440 × 810 · 30fps）</option>
+        <option value="0.5">540p（960 × 540 · 30fps）</option>
+      </select>
+    </div>
+    <div class="expRow">
+      <label for="expFmt">封装与编码</label>
+      <select id="expFmt"></select>
+    </div>
+    <div class="expRow">
+      <label for="expBitrate">视频码率</label>
+      <select id="expBitrate">
+        <option value="14000000">超清（14 Mbps）</option>
+        <option value="10000000" selected>高清（10 Mbps · 推荐）</option>
+        <option value="6000000">标准（6 Mbps）</option>
+      </select>
+    </div>
+    <label class="expChk"><input type="checkbox" id="expSub" checked> 导出画面包含逐字卡拉 OK 字幕</label>
+    <label class="expChk"><input type="checkbox" id="expMonitor"> 导出录制时通过扬声器监听配乐</label>
+    <div class="expNote" id="expAudioTip"></div>
+    <div class="expAct">
+      <button id="expClose2">取消</button>
+      <button id="expStart">开始录制并导出（约 59 秒）</button>
+    </div>
   </div>
 </div>
 <div id="badge" title="点击复制当前秒数">
@@ -101,24 +166,44 @@ const SCENES = [
 
 /* ------------------------------------------------------------------
  *  LYRICS：卡拉 OK 歌词时间轴（单位：毫秒，相对 MV 0:00）。
- *  ⚠ 以下文字均为「示例占位」，请替换为《把回忆拼好给你》的真实歌词与时间戳。
- *  - start / end：整句开始与结束
- *  - chars（可选）：每个非空格字符的起始毫秒数组，用于精确逐字；省略时整句均分
- *    例：{ start: 4300, end: 8700, text:'橘子洲头', chars:[4300,4900,5600,6800] }
+ *  已根据《把回忆拼好给你》上传音频（00:00 ~ 00:59）匹配逐字时间戳；
+ *  如需微调整体提前/延后，可直接拖动底部「词偏(ms)」或修改 CONFIG.lyricOffsetMs。
+ *  - start / end：整句开始与结束（毫秒）
+ *  - chars（可选）：每个非空格字符的起始毫秒数组，用于精确逐字高亮
  * ------------------------------------------------------------------*/
 const LYRICS = [
-  { start:   700, end:  3700, text:'（示例）岳麓山下 书页微黄' },
-  { start:  4400, end:  8600, text:'橘子洲头 灯火映江' },
-  { start:  9400, end: 13600, text:'一叶红船 点亮微光' },
-  { start: 14400, end: 18600, text:'星星之火 燃向四方' },
-  { start: 19400, end: 23600, text:'火把蜿蜒 越过山岗' },
-  { start: 24400, end: 28600, text:'风雪漫卷 红旗飞扬' },
-  { start: 29400, end: 33600, text:'窑洞灯下 夜色未央' },
-  { start: 34300, end: 37700, text:'把散落的回忆 一片片收好' },
-  { start: 38700, end: 41800, text:'穿过长夜 等待破晓' },
-  { start: 42200, end: 48600, text:'把回忆拼好给你 山河已朝阳' },
-  { start: 49300, end: 53600, text:'万道霞光 照亮远方' },
-  { start: 54600, end: 58200, text:'此情此景 永志不忘' },
+  { start:  1100, end:  4300, text:'我们都是渺小真实存在',
+    chars:[1100, 1450, 1850, 2200, 2600, 2900, 3150, 3400, 3650, 3900] },
+  { start:  4650, end:  8100, text:'祈愿小世界里不只有挫败',
+    chars:[4650, 4980, 5280, 5600, 5920, 6250, 6580, 6880, 7180, 7480, 7750] },
+  { start:  8250, end: 11900, text:'直到遇见你我以为就光明起来',
+    chars:[8250, 8550, 8900, 9200, 9500, 9850, 10120, 10380, 10620, 10880, 11140, 11380, 11600] },
+  { start: 12050, end: 15850, text:'眼睛里看到的都是广袤无垠的大海',
+    chars:[12050, 12350, 12650, 12950, 13200, 13450, 13700, 13950, 14200, 14450, 14700, 14950, 15180, 15380, 15580] },
+  { start: 16050, end: 19800, text:'有你在的日子里不可能被取代',
+    chars:[16050, 16350, 16650, 16950, 17220, 17500, 17780, 18050, 18340, 18620, 18900, 19180, 19450] },
+  { start: 19950, end: 23700, text:'在最灰暗的日子你陪着我发呆',
+    chars:[19950, 20220, 20500, 20780, 21060, 21340, 21620, 21900, 22180, 22460, 22740, 23020, 23320] },
+  { start: 23850, end: 27150, text:'你让我学会如何拨开阴霾',
+    chars:[23850, 24150, 24450, 24750, 25050, 25350, 25650, 25950, 26250, 26550, 26820] },
+  { start: 27250, end: 31100, text:'将快乐全都收集将不开心全都淘汰',
+    chars:[27250, 27500, 27760, 28020, 28260, 28500, 28750, 29000, 29250, 29500, 29750, 30000, 30250, 30520, 30780] },
+  { start: 31350, end: 34450, text:'你对我说的情话',
+    chars:[31350, 31700, 32050, 32400, 32800, 33200, 33650] },
+  { start: 34700, end: 37850, text:'像转瞬即逝的烟花',
+    chars:[34700, 35020, 35350, 35680, 36000, 36320, 36650, 37100] },
+  { start: 38150, end: 41250, text:'只停在绽放一刹那',
+    chars:[38150, 38500, 38850, 39200, 39550, 39900, 40250, 40650] },
+  { start: 41500, end: 44750, text:'我却已无法自拔',
+    chars:[41500, 41880, 42250, 42650, 43050, 43500, 43950] },
+  { start: 45100, end: 48300, text:'我们的爱总有时差',
+    chars:[45100, 45450, 45800, 46150, 46500, 46850, 47200, 47600] },
+  { start: 48600, end: 51900, text:'也为你骗自己放下',
+    chars:[48600, 48950, 49300, 49650, 50000, 50350, 50750, 51150] },
+  { start: 52200, end: 54450, text:'爱炙热的你',
+    chars:[52200, 52600, 53000, 53400, 53850] },
+  { start: 54550, end: 58500, text:'却忘了爱自己',
+    chars:[54550, 55000, 55450, 55900, 56450, 57050] },
 ];
 
 /* ------------------------------ 工具函数 ------------------------------ */
@@ -1215,7 +1300,7 @@ function drawFilm(c, t, frame) {
 }
 
 /* ------------------------------ 卡拉 OK 歌词 ------------------------------ */
-const LY_LEAD = 300, LY_TAIL = 350;
+const LY_LEAD = 280, LY_TAIL = 300;
 function charTimes(L) {
   if (L._ct) return L._ct;
   const chars = [...L.text], idx = []; chars.forEach((ch, j) => { if (ch.trim()) idx.push(j); });
@@ -1228,28 +1313,41 @@ function charTimes(L) {
   });
   return (L._ct = T);
 }
+function lyricBounds(i) {
+  const L = LYRICS[i];
+  const prevEnd = i > 0 ? LYRICS[i - 1].end : -1e9;
+  const nextStart = i + 1 < LYRICS.length ? LYRICS[i + 1].start : 1e9;
+  const lead = Math.min(LY_LEAD, Math.max(40, (L.start - prevEnd) * 0.48));
+  const tail = Math.min(LY_TAIL, Math.max(40, (nextStart - L.end) * 0.48));
+  return { lead, tail };
+}
 function drawLyrics(c, t) {
   const ms = t * 1000 - CONFIG.lyricOffsetMs;
-  const act = LYRICS.filter(L => ms >= L.start - LY_LEAD && ms <= L.end + LY_TAIL);
+  const act = [];
+  for (let i = 0; i < LYRICS.length; i++) {
+    const L = LYRICS[i], b = lyricBounds(i);
+    if (ms >= L.start - b.lead && ms <= L.end + b.tail) act.push({ L, b });
+  }
   if (!act.length) return;
-  const aOf = L => Math.min(ss(L.start - LY_LEAD, L.start, ms), 1 - ss(L.end, L.end + LY_TAIL, ms));
+  const aOf = ({ L, b }) => Math.min(ss(L.start - b.lead, L.start, ms), 1 - ss(L.end, L.end + b.tail, ms));
   const band = Math.max(...act.map(aOf));
   const g = c.createLinearGradient(0, H - 240, 0, H); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(12,4,0,${0.55 * band})`);
   c.fillStyle = g; c.fillRect(0, H - 240, W, 240);
-  act.forEach(L => {
-    const a = aOf(L); if (a <= 0) return;
+  act.forEach(item => {
+    const { L, b } = item;
+    const a = aOf(item); if (a <= 0) return;
     const fs = L.size || 54; c.font = `600 ${fs}px ${FONT_SERIF}`; c.textBaseline = 'middle'; c.textAlign = 'left';
     const chars = [...L.text], sp = 6, ws = chars.map(ch => c.measureText(ch).width);
     const total = ws.reduce((x, y) => x + y, 0) + sp * (chars.length - 1);
     let x = 960 - total / 2;
-    const y = H - 96 + (1 - eOut(ss(L.start - LY_LEAD, L.start, ms))) * 24 - ss(L.end, L.end + LY_TAIL, ms) * 16;
+    const y = H - 96 + (1 - eOut(ss(L.start - b.lead, L.start, ms))) * 22 - ss(L.end, L.end + b.tail, ms) * 16;
     const T = charTimes(L);
     chars.forEach((ch, j) => {
       const w = ws[j]; if (!ch.trim()) { x += w + sp; return; }
       const pr = clamp((ms - T[j][0]) / Math.max(1, T[j][1] - T[j][0])), pop = pr > 0 && pr < 1 ? 1 + 0.14 * Math.sin(Math.PI * pr) : 1;
       c.save(); c.globalAlpha = a; c.translate(x + w / 2, y); c.scale(pop, pop);
-      c.lineJoin = 'round'; c.lineWidth = 7; c.strokeStyle = 'rgba(30,8,0,0.7)'; c.strokeText(ch, -w / 2, 0);
-      c.fillStyle = 'rgba(255,244,224,0.6)'; c.fillText(ch, -w / 2, 0);
+      c.lineJoin = 'round'; c.lineWidth = 7; c.strokeStyle = 'rgba(30,8,0,0.72)'; c.strokeText(ch, -w / 2, 0);
+      c.fillStyle = 'rgba(255,244,224,0.62)'; c.fillText(ch, -w / 2, 0);
       if (pr > 0) {
         c.beginPath(); c.rect(-w / 2 - 4, -fs, (w + 8) * pr, fs * 2); c.clip();
         const hg = c.createLinearGradient(0, -fs / 2, 0, fs / 2);
@@ -1351,41 +1449,279 @@ function render(t, frame) {
 /* ------------------------------ 播放器 / 时钟 / 音频同步 ------------------------------ */
 const $ = id => document.getElementById(id);
 const audio = new Audio(); audio.preload = 'auto'; audio.volume = 0.9;
-let hasAudio = false, playing = false, clockT = 0, perfStart = 0, lastFrame = -1, dragging = false;
+let hasAudio = false, audioFile = null, cachedAudioBuf = null, cachedAudioFile = null;
+let playing = false, exporting = false, clockT = 0, perfStart = 0, lastFrame = -1, dragging = false;
 function now() {
   if (!playing) return clockT;
   if (hasAudio) return audio.currentTime - CONFIG.audioOffset;
   return clockT + (performance.now() - perfStart) / 1000;
 }
 function play() {
+  if (exporting) return;
   if (clockT >= DUR - 0.01) clockT = 0;
   playing = true; perfStart = performance.now();
   if (hasAudio) { audio.currentTime = Math.max(0, clockT + CONFIG.audioOffset); audio.play().catch(err => { console.warn(err); hasAudio = false; perfStart = performance.now(); }); }
   syncUI();
 }
 function pause() { clockT = clamp(now(), 0, DUR); playing = false; if (hasAudio) audio.pause(); syncUI(); }
-function toggle() { playing ? pause() : play(); }
+function toggle() { if (exporting) return; playing ? pause() : play(); }
 function seek(t) {
+  if (exporting) return;
   clockT = clamp(t, 0, DUR); perfStart = performance.now();
   if (hasAudio) audio.currentTime = Math.max(0, clockT + CONFIG.audioOffset);
   dirty = true;
+  syncUI();
 }
-function replay() { seek(0); if (!playing) play(); }
+function replay() { if (exporting) return; seek(0); if (!playing) play(); }
 function fmt(t) { const m = Math.floor(t / 60), s = t - m * 60; return `${String(m).padStart(2, '0')}:${s.toFixed(2).padStart(5, '0')}`; }
-function syncUI() { $('btnPlay').textContent = playing ? '❚❚ 暂停' : '▶ 播放'; $('hint').style.opacity = (!playing && clockT < 0.01) ? 1 : 0; }
-
-function loop() {
-  let t = now();
-  if (playing && t >= DUR) { clockT = DUR; pause(); t = DUR; }
-  t = clamp(t, 0, DUR);
-  const f = Math.floor(t * FPS + 1e-4);
-  if (f !== lastFrame || dirty) { render(f / FPS, f); lastFrame = f; dirty = false; }
+function syncUI() {
+  $('btnPlay').textContent = playing ? '❚❚ 暂停' : '▶ 播放';
+  const showHint = (!playing && !exporting && clockT < 0.01);
+  $('hint').style.opacity = showHint ? 1 : 0;
+  $('hint').style.display = showHint ? 'block' : 'none';
+}
+function updateHUD(t, f) {
   if (!dragging) $('seek').value = t.toFixed(2);
   $('tcur').textContent = fmt(t);
   const si = sceneAt(t), sc = SCENES[si];
   $('bTime').textContent = t.toFixed(2) + 's';
   $('bInfo').textContent = `帧 ${String(f).padStart(4, '0')} · 镜${String(si + 1).padStart(2, '0')} ${sc.name} · 镜内 ${(t - sc.start).toFixed(2)}s`;
+}
+
+function loop() {
+  if (!exporting) {
+    let t = now();
+    if (playing && t >= DUR) { clockT = DUR; pause(); t = DUR; }
+    t = clamp(t, 0, DUR);
+    const f = Math.floor(t * FPS + 1e-4);
+    if (f !== lastFrame || dirty) { render(f / FPS, f); lastFrame = f; dirty = false; }
+    updateHUD(t, f);
+  }
   requestAnimationFrame(loop);
+}
+
+/* ------------------------------ 视频导出引擎（MediaRecorder + Web Audio） ------------------------------ */
+let expCtrl = null;
+function detectExportFormats(withAudio) {
+  if (typeof MediaRecorder === 'undefined') return [];
+  const list = withAudio ? [
+    { mime:'video/mp4;codecs=avc1.42E01E,mp4a.40.2', ext:'mp4',  label:'MP4（H.264 + AAC · 通用推荐）' },
+    { mime:'video/mp4;codecs=avc1,mp4a.40.2',        ext:'mp4',  label:'MP4（H.264 + AAC）' },
+    { mime:'video/mp4',                              ext:'mp4',  label:'MP4（浏览器默认）' },
+    { mime:'video/webm;codecs=vp9,opus',             ext:'webm', label:'WebM（VP9 + Opus · 高画质）' },
+    { mime:'video/webm;codecs=vp8,opus',             ext:'webm', label:'WebM（VP8 + Opus · 兼容）' },
+    { mime:'video/webm',                             ext:'webm', label:'WebM（默认）' },
+  ] : [
+    { mime:'video/mp4;codecs=avc1.42E01E', ext:'mp4',  label:'MP4（H.264 · 通用推荐）' },
+    { mime:'video/mp4',                    ext:'mp4',  label:'MP4（浏览器默认）' },
+    { mime:'video/webm;codecs=vp9',        ext:'webm', label:'WebM（VP9 · 高画质）' },
+    { mime:'video/webm;codecs=vp8',        ext:'webm', label:'WebM（VP8 · 兼容）' },
+    { mime:'video/webm',                   ext:'webm', label:'WebM（默认）' },
+  ];
+  const out = [], seen = new Set();
+  for (const item of list) {
+    if (MediaRecorder.isTypeSupported(item.mime)) {
+      const key = item.ext + '|' + (item.mime.includes('vp9') ? 'vp9' : item.mime.includes('vp8') ? 'vp8' : item.mime.includes('avc1') ? 'avc1' : 'def');
+      if (!seen.has(key)) { seen.add(key); out.push(item); }
+    }
+  }
+  if (!out.length) out.push({ mime:'', ext:'webm', label:'WebM（浏览器自动选择）' });
+  return out;
+}
+function openExportModal() {
+  if (exporting) return;
+  if (typeof MediaRecorder === 'undefined' || !cv.captureStream) {
+    toast('当前浏览器不支持 Canvas 录屏导出，请使用新版 Chrome / Edge');
+    return;
+  }
+  if (playing) pause();
+  $('expRes').value = String(Q);
+  $('expSub').checked = showLyrics;
+  const fmts = detectExportFormats(hasAudio && !!audioFile);
+  const sel = $('expFmt'); sel.innerHTML = '';
+  fmts.forEach((f, idx) => {
+    const op = document.createElement('option');
+    op.value = JSON.stringify(f); op.textContent = f.label; if (idx === 0) op.selected = true;
+    sel.appendChild(op);
+  });
+  $('expAudioTip').textContent = (hasAudio && audioFile)
+    ? `♪ 已加载配乐：${audioFile.name}（起点偏移 ${CONFIG.audioOffset.toFixed(2)}s），将与 16:9 画面同步封装进视频。`
+    : '⚠ 当前尚未导入音频，将导出 59 秒无声视频。如需带上《把回忆拼好给你》配乐，请先点击底部「♪ 导入音频」。';
+  $('expModal').classList.add('open');
+}
+function closeExportModal() { $('expModal').classList.remove('open'); }
+
+async function startExport() {
+  if (exporting) return;
+  closeExportModal();
+  const expQ = parseFloat($('expRes').value) || 1;
+  const fmtCfg = JSON.parse($('expFmt').value || '{"mime":"","ext":"webm"}');
+  const bitrate = parseInt($('expBitrate').value, 10) || 10000000;
+  const includeSub = $('expSub').checked;
+  const monitorAudio = $('expMonitor').checked;
+
+  const prevQ = Q, prevLyrics = showLyrics, prevClock = clockT;
+  exporting = true;
+  $('btnExport').disabled = true;
+  $('expHUD').classList.add('on');
+  $('expFill').style.width = '0%';
+  $('expTitle').textContent = '准备编码器与音轨…';
+  $('expStat').textContent = `0.00s / ${DUR.toFixed(2)}s`;
+  syncUI();
+
+  let audioCtx = null, audioSrc = null, stream = null, videoStream = null, rec = null;
+  let rafId = 0, timerId = 0, cancelled = false, finished = false;
+  const cleanup = () => {
+    if (rafId) cancelAnimationFrame(rafId);
+    if (timerId) clearInterval(timerId);
+    try { if (audioSrc) audioSrc.stop(); } catch (e) {}
+    try { if (audioCtx && audioCtx.state !== 'closed') audioCtx.close(); } catch (e) {}
+    if (videoStream) videoStream.getTracks().forEach(tr => tr.stop());
+    if (stream) stream.getTracks().forEach(tr => tr.stop());
+    if (audio && !audio.paused) audio.pause();
+    audio.muted = false;
+    exporting = false; expCtrl = null;
+    $('btnExport').disabled = false;
+    $('expHUD').classList.remove('on');
+    showLyrics = prevLyrics;
+    setQuality(prevQ); fit();
+    clockT = prevClock; lastFrame = -1; dirty = true;
+    syncUI();
+  };
+
+  expCtrl = {
+    cancel() {
+      if (finished) return;
+      cancelled = true;
+      $('expTitle').textContent = '正在取消…';
+      try { if (rec && rec.state !== 'inactive') rec.stop(); else cleanup(); } catch (e) { cleanup(); }
+    }
+  };
+
+  try {
+    showLyrics = includeSub;
+    setQuality(expQ); fit();
+    render(0, 0);
+
+    const tracks = [];
+    videoStream = cv.captureStream(FPS);
+    videoStream.getVideoTracks().forEach(tr => tracks.push(tr));
+
+    let useAudioClock = false, useElemAudio = false, audioStartAt = 0;
+    if (hasAudio && audioFile) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) {
+        try {
+          audioCtx = new AC();
+          if (audioCtx.state === 'suspended') await audioCtx.resume();
+          let buf = (cachedAudioFile === audioFile && cachedAudioBuf) ? cachedAudioBuf : null;
+          if (!buf) {
+            $('expTitle').textContent = '正在解码音频轨道…';
+            const arr = await audioFile.arrayBuffer();
+            buf = await audioCtx.decodeAudioData(arr);
+            cachedAudioBuf = buf; cachedAudioFile = audioFile;
+          }
+          const dest = audioCtx.createMediaStreamDestination();
+          audioSrc = audioCtx.createBufferSource();
+          audioSrc.buffer = buf;
+          audioSrc.connect(dest);
+          if (monitorAudio) {
+            const g = audioCtx.createGain(); g.gain.value = audio.volume;
+            audioSrc.connect(g); g.connect(audioCtx.destination);
+          }
+          dest.stream.getAudioTracks().forEach(tr => tracks.push(tr));
+          useAudioClock = true;
+        } catch (decErr) {
+          console.warn('decodeAudioData fallback:', decErr);
+          const cap = audio.captureStream ? audio.captureStream() : (audio.mozCaptureStream ? audio.mozCaptureStream() : null);
+          if (cap && cap.getAudioTracks().length) {
+            cap.getAudioTracks().forEach(tr => tracks.push(tr));
+            useElemAudio = true;
+          } else {
+            toast('音频解码失败，将仅导出视频画面');
+          }
+        }
+      }
+    }
+
+    stream = new MediaStream(tracks);
+    const recOpts = { videoBitsPerSecond: bitrate };
+    if (useAudioClock || useElemAudio) recOpts.audioBitsPerSecond = 192000;
+    if (fmtCfg.mime && MediaRecorder.isTypeSupported(fmtCfg.mime)) recOpts.mimeType = fmtCfg.mime;
+    rec = new MediaRecorder(stream, recOpts);
+
+    const chunks = [];
+    rec.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+    rec.onerror = e => { console.error('MediaRecorder error', e); toast('录制编码失败，请尝试切换格式或分辨率'); cleanup(); };
+    rec.onstop = () => {
+      finished = true;
+      if (cancelled) { cleanup(); toast('已取消导出'); return; }
+      const mime = rec.mimeType || fmtCfg.mime || 'video/webm';
+      const ext = mime.includes('mp4') ? 'mp4' : 'webm';
+      const blob = new Blob(chunks, { type: mime });
+      const resLabel = expQ === 1 ? '1080p' : expQ === 0.75 ? '810p' : '540p';
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `把回忆拼好给你_纪念教员诞辰MV_${resLabel}.${ext}`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      const mb = (blob.size / 1048576).toFixed(1);
+      cleanup();
+      toast(`导出完成（${mb} MB · .${ext}），已开始下载`);
+    };
+
+    const startPerf = performance.now();
+    if (useAudioClock && audioSrc) {
+      audioStartAt = audioCtx.currentTime + 0.08;
+      if (CONFIG.audioOffset < audioSrc.buffer.duration) {
+        audioSrc.start(audioStartAt, CONFIG.audioOffset, DUR);
+      }
+    } else if (useElemAudio) {
+      audio.muted = !monitorAudio;
+      audio.currentTime = CONFIG.audioOffset;
+      await audio.play().catch(() => {});
+    }
+    rec.start(250);
+    $('expTitle').textContent = `正在录制 ${expQ === 1 ? '1080p' : expQ === 0.75 ? '810p' : '540p'} · 30fps（${fmtCfg.ext.toUpperCase()}）`;
+
+    let lastExpFrame = 0;
+    const totalFrames = Math.round(DUR * FPS);
+    const pumpFrame = () => {
+      if (!exporting || cancelled || finished) return false;
+      const elapsed = useAudioClock
+        ? Math.max(0, audioCtx.currentTime - audioStartAt)
+        : useElemAudio
+          ? Math.max(0, audio.currentTime - CONFIG.audioOffset)
+          : (performance.now() - startPerf) / 1000;
+      const t = clamp(elapsed, 0, DUR);
+      const f = Math.floor(t * FPS + 1e-4);
+      if (f !== lastExpFrame) {
+        render(f / FPS, f);
+        lastExpFrame = f;
+        updateHUD(t, f);
+      }
+      const pct = clamp(t / DUR) * 100;
+      const rem = Math.max(0, Math.ceil(DUR - t));
+      $('expFill').style.width = pct.toFixed(1) + '%';
+      $('expStat').textContent = `${t.toFixed(2)}s / ${DUR.toFixed(2)}s · ${pct.toFixed(0)}%（帧 ${String(f).padStart(4, '0')}/${totalFrames}）· 剩余约 ${rem}s`;
+      if (elapsed >= DUR + 0.15) {
+        if (lastExpFrame < totalFrames) { render(DUR, totalFrames); lastExpFrame = totalFrames; }
+        $('expTitle').textContent = '正在封装视频文件…';
+        $('expFill').style.width = '100%';
+        if (timerId) { clearInterval(timerId); timerId = 0; }
+        if (rec && rec.state !== 'inactive') rec.stop();
+        return false;
+      }
+      return true;
+    };
+    const onRaf = () => { if (pumpFrame()) rafId = requestAnimationFrame(onRaf); };
+    timerId = setInterval(pumpFrame, 40);
+    rafId = requestAnimationFrame(onRaf);
+  } catch (err) {
+    console.error(err);
+    toast('导出失败：' + (err && err.message ? err.message : '音视频编码异常'));
+    cleanup();
+  }
 }
 
 // UI 绑定
@@ -1398,29 +1734,39 @@ SCENES.forEach((s, i) => {
 $('btnPlay').onclick = toggle;
 $('btnReplay').onclick = replay;
 cv.onclick = toggle;
-$('seek').addEventListener('input', e => { dragging = true; seek(parseFloat(e.target.value)); });
+$('seek').addEventListener('input', e => { if (exporting) return; dragging = true; seek(parseFloat(e.target.value)); });
 $('seek').addEventListener('change', () => { dragging = false; });
 $('seek').addEventListener('pointerup', () => { dragging = false; });
 $('fileAudio').addEventListener('change', e => {
   const f = e.target.files && e.target.files[0]; if (!f) return;
   if (audio.src) URL.revokeObjectURL(audio.src);
+  audioFile = f; cachedAudioBuf = null; cachedAudioFile = null;
   audio.src = URL.createObjectURL(f); hasAudio = true;
   $('audioName').textContent = f.name; $('audioName').title = f.name;
-  audio.addEventListener('loadedmetadata', () => { playing = false; seek(0); play(); toast('音频已导入，已与时间轴同步播放'); }, { once: true });
+  audio.addEventListener('loadedmetadata', () => { playing = false; seek(0); play(); toast('音频已导入，已与字幕及时间轴同步播放'); }, { once: true });
 });
 audio.addEventListener('ended', () => { if (playing) pause(); });
 $('offset').addEventListener('change', e => { CONFIG.audioOffset = Math.max(0, parseFloat(e.target.value) || 0); seek(clockT = clamp(now(), 0, DUR)); });
+$('lyricOffset').addEventListener('input', e => { CONFIG.lyricOffsetMs = parseFloat(e.target.value) || 0; dirty = true; });
 $('vol').addEventListener('input', e => { audio.volume = parseFloat(e.target.value); });
-$('quality').addEventListener('change', e => setQuality(parseFloat(e.target.value)));
-$('btnLyric').onclick = () => { showLyrics = !showLyrics; $('btnLyric').textContent = showLyrics ? '词 ✓' : '词 ✗'; dirty = true; };
+$('quality').addEventListener('change', e => { if (!exporting) setQuality(parseFloat(e.target.value)); });
+$('btnLyric').onclick = () => { if (exporting) return; showLyrics = !showLyrics; $('btnLyric').textContent = showLyrics ? '词 ✓' : '词 ✗'; dirty = true; };
+$('btnExport').onclick = openExportModal;
+$('expClose').onclick = closeExportModal;
+$('expClose2').onclick = closeExportModal;
+$('expModal').addEventListener('click', e => { if (e.target === $('expModal')) closeExportModal(); });
+$('expStart').onclick = startExport;
+$('expCancel').onclick = () => { if (expCtrl) expCtrl.cancel(); };
 $('btnFull').onclick = () => { const st = $('stage'); document.fullscreenElement ? document.exitFullscreen() : st.requestFullscreen && st.requestFullscreen(); };
 $('badge').onclick = () => {
   const s = clamp(now(), 0, DUR).toFixed(2);
   (navigator.clipboard ? navigator.clipboard.writeText(s) : Promise.reject()).then(() => toast(`已复制 ${s}`), () => toast(`当前时间 ${s}s`));
 };
 let toastTimer = 0;
-function toast(msg) { const el = $('toast'); el.textContent = msg; el.style.opacity = 1; clearTimeout(toastTimer); toastTimer = setTimeout(() => el.style.opacity = 0, 1400); }
+function toast(msg) { const el = $('toast'); el.textContent = msg; el.style.opacity = 1; clearTimeout(toastTimer); toastTimer = setTimeout(() => el.style.opacity = 0, 2200); }
 window.addEventListener('keydown', e => {
+  if (exporting) { if (e.key === 'Escape' && expCtrl) expCtrl.cancel(); return; }
+  if ($('expModal').classList.contains('open')) { if (e.key === 'Escape') closeExportModal(); return; }
   if (e.target.tagName === 'INPUT' && e.target.type === 'number') return;
   const t = clamp(now(), 0, DUR);
   switch (e.key) {
